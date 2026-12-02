@@ -11,6 +11,16 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'date-fns', 'embla-carousel-react'],
   },
+  // PostHog reverse proxy: analytics go through /ingest on our own domain so
+  // ad blockers do not drop them.
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    const eu = process.env.NEXT_PUBLIC_POSTHOG_REGION === 'EU'
+    return [
+      { source: '/ingest/static/:path*', destination: `https://${eu ? 'eu' : 'us'}-assets.i.posthog.com/static/:path*` },
+      { source: '/ingest/:path*', destination: `https://${eu ? 'eu' : 'us'}.i.posthog.com/:path*` },
+    ]
+  },
   async redirects() {
     return [
       {

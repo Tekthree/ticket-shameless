@@ -37,7 +37,7 @@ export default function PrivacyPage() {
         </div>
 
         <Section label="What we collect">
-          <p style={{ color: C.text, fontSize: 16, lineHeight: 1.8, margin: '0 0 16px' }}>When you sign up for our newsletter, we save your email address, the signup form you used, and any campaign tags or referring website available with your signup. PostHog receives the signup event if you allow analytics, and the email address stays in our subscriber list.</p>
+          <p style={{ color: C.text, fontSize: 16, lineHeight: 1.8, margin: '0 0 16px' }}>When you sign up for our newsletter, we save your email address, the signup form you used, and any campaign tags or referring website available with your signup. PostHog receives the signup event unless you opt out of analytics, and the email address stays in our subscriber list.</p>
           <p style={{ color: C.text, fontSize: 16, lineHeight: 1.8, margin: 0 }}>If you purchase merch, our payment processor (Stripe) handles your card and billing details. We receive only what's needed to fulfill your order — name and shipping address. We don't store card numbers.</p>
         </Section>
 
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
         </Section>
 
         <Section label="Cookies & tracking">
-          <p style={{ color: C.text, fontSize: 16, lineHeight: 1.8, margin: '0 0 16px' }}>We use cookies for essential functions such as sessions and Stripe checkout. {process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN && 'If you allow analytics, PostHog measures page visits and interactions such as ticket-link clicks. You can change your choice here at any time.'}</p>
+          <p style={{ color: C.text, fontSize: 16, lineHeight: 1.8, margin: '0 0 16px' }}>We use cookies for essential functions such as sessions and Stripe checkout. {process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN && 'We use PostHog to measure page visits and interactions such as ticket-link clicks. It does not record your sessions or build a profile of you. You can opt out below at any time, and we also honor Global Privacy Control.'} When you open an artist's share link, we count the click by saving only which link it was and the time.</p>
         </Section>
 
         {process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN && <div id="analytics" className="scroll-mt-24">
