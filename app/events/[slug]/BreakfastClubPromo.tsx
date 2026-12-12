@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { PICFLOW_URLS } from '@/app/gallery/gallery-data'
 import type { Event, LineupArtist } from '@/lib/events'
+import { r2PublicUrl } from '@/lib/r2'
 import ArchiveMarquee from './ArchiveMarquee'
 import BreakfastCountdown from './BreakfastCountdown'
 import FlyerVideo from './FlyerVideo'
@@ -109,8 +110,8 @@ function artistName(artist: LineupArtist) {
 }
 
 function ArtistCard({ artist }: { artist: LineupArtist }) {
-  const localPortrait = portraits[artist.name]
-  const eventPortrait = localPortrait ? `${media}/lineup/${localPortrait}.webp` : artist.image_url
+  const portrait = portraits[artist.name]
+  const eventPortrait = portrait ? r2PublicUrl(`breakfast-club-2027/lineup/${portrait}.webp`) : artist.image_url
   const image = artist.name === 'Rob Green'
     ? artist.dj_profile_image_url ?? eventPortrait
     : eventPortrait ?? artist.dj_profile_image_url

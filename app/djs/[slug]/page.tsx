@@ -6,6 +6,8 @@ import DJProfileClient from './DJProfileClient'
 
 export const revalidate = 86400
 
+const dragPerformerSlugs = new Set(['peach', 'maya-mem-saab', 'solana-solstice'])
+
 export async function generateStaticParams() {
   try {
     const djs = await getDJs()
@@ -34,16 +36,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: url },
     openGraph: {
+      type: 'website',
+      siteName: 'Simply Shameless',
       title: `${dj.name} | Simply Shameless`,
       description,
       url,
-      images: [{ url: imageUrl, width: 800, height: 800, alt: dj.name }],
+      images: [{ url: imageUrl, alt: dj.name }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${dj.name} | Simply Shameless`,
       description,
-      images: [imageUrl],
+      images: [{ url: imageUrl, alt: dj.name }],
     },
   }
 }
@@ -70,22 +74,22 @@ export default async function DJProfilePage({ params }: Props) {
     dj.beatport_url,
   ].filter(Boolean) as string[]
 
+  const isDragPerformer = dragPerformerSlugs.has(dj.slug)
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'MusicGroup',
+    '@type': isDragPerformer ? 'Person' : 'MusicGroup',
     name: dj.name,
     url: `https://www.simplyshameless.com/djs/${slug}`,
     description: dj.bio ?? undefined,
     ...(dj.profile_image_url ? { image: dj.profile_image_url } : {}),
-    ...(dj.location ? { location: { '@type': 'Place', name: dj.location } } : {}),
-    ...(dj.genres.length > 0 ? { genre: dj.genres } : {}),
+    ...(!isDragPerformer && dj.location ? { location: { '@type': 'Place', name: dj.location } } : {}),
+    ...(!isDragPerformer && dj.genres.length > 0 ? { genre: dj.genres } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
-    member: { '@type': 'Organization', name: 'Simply Shameless', url: 'https://www.simplyshameless.com' },
   }
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <DJProfileClient dj={dj} events={events} />
     </>
   )
