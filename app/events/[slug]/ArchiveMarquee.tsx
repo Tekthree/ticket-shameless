@@ -8,10 +8,20 @@ import styles from './breakfast-club.module.css'
 const blurBySource: Record<string, string> = placeholders
 const photoSizes = '(max-width: 730px) 248px, (max-width: 1270px) 34vw, 432px'
 
-export default function ArchiveMarquee({ photos }: { photos: { src: string; alt: string }[] }) {
+export default function ArchiveMarquee({ photos: initialPhotos }: { photos: { src: string; alt: string; position?: string }[] }) {
+  const [photos, setPhotos] = useState(initialPhotos)
   const strip = useRef<HTMLDivElement>(null)
   const [playing, setPlaying] = useState(false)
   const [warm, setWarm] = useState(false)
+
+  useEffect(() => {
+    const shuffled = [...initialPhotos]
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+    }
+    setPhotos(shuffled)
+  }, [initialPhotos])
 
   useEffect(() => {
     const rail = strip.current
@@ -91,7 +101,7 @@ export default function ArchiveMarquee({ photos }: { photos: { src: string; alt:
     <div ref={strip} className={styles.photos} aria-label="Past Breakfast Club photos" role="region" tabIndex={0}
       onPointerDown={() => setPlaying(false)} onWheel={() => setPlaying(false)} onKeyDown={() => setPlaying(false)}>
       <div className={styles.photoRow}>
-        {photos.map(({ src, alt }, index) => <a key={src} href={src} data-analytics-event="festival_photo_click" data-analytics-target={index + 1}><Image src={src} alt={alt} fill {...photoProps(src)} /></a>)}
+        {photos.map(({ src, alt, position }, index) => <a key={src} href={src} data-analytics-event="festival_photo_click" data-analytics-target={index + 1}><Image src={src} alt={alt} fill style={position ? { objectPosition: position } : undefined} {...photoProps(src)} /></a>)}
       </div>
     </div>
     <div className={styles.archiveControls}>
