@@ -177,7 +177,7 @@
 }
 .scheduleStage li:nth-child(odd) { background: #19284a; }
 .scheduleTime { color: #bed0ef; font-size: clamp(.8rem, 2.6vw, 1rem); font-variant-numeric: tabular-nums; }
-.scheduleArtist { color: #fff5ec; font-size: clamp(.9rem, 2.8vw, 1.08rem); font-weight: 700; text-transform: uppercase; }
+.scheduleArtist { color: #e4eeff; font-size: clamp(.9rem, 2.8vw, 1.08rem); font-weight: 700; text-transform: uppercase; }
 @media (min-width: 840px) {
   .scheduleStage { grid-template-columns: minmax(9rem, .34fr) minmax(0, 1fr); gap: var(--group-space); }
   .scheduleStage h3 { font-size: clamp(1.9rem, 3.6vw, 3.3rem); }
