@@ -5,7 +5,7 @@
   "description": "A ticketing platform for Shameless Productions with event management, artist management, and site content management",
   "scripts": {
     "dev": "NODE_NO_WARNINGS=1 next dev",
-    "build": "NODE_NO_WARNINGS=1 next build",
+    "build": "rm -rf .next/cache/fetch-cache && NODE_NO_WARNINGS=1 next build",
     "start": "NODE_NO_WARNINGS=1 next start",
     "lint": "next lint",
     "seed": "node scripts/seed-real-events.mjs",
