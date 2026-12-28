@@ -21,6 +21,8 @@ const NAV_LINKS: [string, string][] = [
   ['About',   '/#about'],
 ]
 
+const TICKETS_URL = 'https://www.eventbrite.com/e/the-breakfast-club-new-years-day-2027-tickets-2001420907812'
+
 const SOCIALS = [
   { label: 'Instagram',        href: 'https://www.instagram.com/shamelessseattle/' },
   { label: 'Facebook',         href: 'https://www.facebook.com/shamelessinseattle/' },
@@ -151,7 +153,7 @@ export default function SSNavbar() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
 
             {/* Get Tickets — shown only on desktop via CSS */}
-            <Link href="/events" className="ss-get-tickets" style={{
+            <a href={TICKETS_URL} data-analytics-event="ticket_click" data-analytics-target="nav" className="ss-get-tickets" style={{
               background: C.red, color: '#fff', textDecoration: 'none',
               fontFamily: 'var(--font-barlow), sans-serif',
               fontWeight: 900, fontSize: 14,
@@ -162,7 +164,7 @@ export default function SSNavbar() {
             }}
               onMouseEnter={e => { e.currentTarget.style.background = C.redDeep; e.currentTarget.style.transform = 'translateY(-1px)' }}
               onMouseLeave={e => { e.currentTarget.style.background = C.red; e.currentTarget.style.transform = 'translateY(0)' }}
-            >Get Tickets</Link>
+            >Get Tickets</a>
 
             {/* Hamburger — shown only on mobile via CSS (no inline display so CSS wins) */}
             <button
@@ -231,7 +233,7 @@ export default function SSNavbar() {
             >{label}</Link>
           ))}
 
-          <Link href="/events" onClick={() => setMenuOpen(false)} style={{
+          <a href={TICKETS_URL} data-analytics-event="ticket_click" data-analytics-target="nav_mobile" onClick={() => setMenuOpen(false)} style={{
             marginTop: 32,
             background: C.red, color: '#fff', textDecoration: 'none',
             fontFamily: 'var(--font-barlow), sans-serif',
@@ -240,7 +242,7 @@ export default function SSNavbar() {
             padding: '18px 52px',
             borderRadius: 'var(--ss-radius-btn)',
             animation: `ssNavFadeIn 0.35s ease ${NAV_LINKS.length * 0.06 + 0.04}s both`,
-          }}>Get Tickets</Link>
+          }}>Get Tickets</a>
         </div>
 
         {/* Socials at bottom */}
