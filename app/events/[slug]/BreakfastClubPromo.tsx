@@ -90,6 +90,12 @@ const setTimes = {
   ],
 } as const
 
+const stagePhotos = {
+  loft: 'Disco ball and dance floor in the Loft at Monkey Loft. Photo by Keith Vowell.',
+  rooftop: 'Crowd on the Monkey Loft rooftop at dusk with the Seattle skyline. Photo by Nicole Bratt.',
+  gallery: 'Guests seen through the round window frame in the Gallery at Monkey Loft. Photo by Marisha.',
+} as const
+
 const pastPhotos = [
   ['004_dj-turntables-crowd-hands-up', 'Hands in the air behind the Breakfast Club DJ booth'],
   ['trio_rooftop_disco_ball_decorations', 'Friends under disco balls on the Monkey Loft rooftop'],
@@ -317,6 +323,9 @@ export default function BreakfastClubPromo({ event, lineup }: { event: Event; li
                 <div className={styles.scheduleStageHeading}>
                   <h3>{name}</h3>
                   <StageIcon className={styles.stageBadge} />
+                  <div className={styles.stagePhoto}>
+                    <Image src={`${media}/stages/${key}.webp`} alt={stagePhotos[key]} fill sizes="(max-width: 839px) 90vw, 520px" />
+                  </div>
                 </div>
                 <ul>{setTimes[key].map(([time, artist]) => (
                   <li key={time}>

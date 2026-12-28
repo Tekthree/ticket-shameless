@@ -153,7 +153,11 @@
 }
 .scheduleStage[data-room='rooftop'] { --room-accent: var(--acid); }
 .scheduleStage[data-room='gallery'] { --room-accent: var(--lilac); }
-.scheduleStageHeading { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+.scheduleStageHeading { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.stagePhoto { position: relative; aspect-ratio: 5 / 2; overflow: hidden; border-radius: .6rem; }
+.stagePhoto img { object-fit: cover; object-position: 50% 60%; }
+.scheduleStage[data-room='rooftop'] .stagePhoto img { object-position: 55% 70%; }
+.scheduleStage[data-room='loft'] .stagePhoto img { object-position: 18% 50%; }
 .stageBadge {
   position: absolute; z-index: 1; top: 0; right: 0;
   width: clamp(5rem, 9vw, 7.5rem); height: clamp(5rem, 9vw, 7.5rem);
@@ -163,7 +167,7 @@
 .scheduleStage h3 {
   align-self: start; margin: .15rem 0;
   padding-inline-start: .65rem; border-inline-start: .2rem solid var(--room-accent);
-  color: var(--room-accent); font-size: clamp(1.55rem, 2.75vw, 2.4rem); line-height: 1;
+  color: var(--room-accent); font-size: clamp(2rem, 10vw, 3rem); line-height: 1;
 }
 .scheduleStage li {
   display: grid; grid-template-columns: clamp(7.1rem, 29vw, 10.5rem) minmax(0, 1fr);
@@ -173,10 +177,11 @@
 }
 .scheduleStage li:nth-child(odd) { background: #19284a; }
 .scheduleTime { color: #bed0ef; font-size: clamp(.8rem, 2.6vw, 1rem); font-variant-numeric: tabular-nums; }
-.scheduleArtist { color: #fff5ec; font-size: clamp(.9rem, 2.8vw, 1.08rem); font-weight: 700; }
+.scheduleArtist { color: #fff5ec; font-size: clamp(.9rem, 2.8vw, 1.08rem); font-weight: 700; text-transform: uppercase; }
 @media (min-width: 840px) {
-  .scheduleStage { grid-template-columns: minmax(9rem, .26fr) minmax(0, 1fr); gap: var(--group-space); }
-  .scheduleStageHeading { align-items: flex-start; flex-direction: column; }
+  .scheduleStage { grid-template-columns: minmax(9rem, .34fr) minmax(0, 1fr); gap: var(--group-space); }
+  .scheduleStage h3 { font-size: clamp(1.9rem, 3.6vw, 3.3rem); }
+  .stagePhoto { flex: 1; aspect-ratio: auto; min-height: 12rem; }
   .stageBadge { translate: 32% -38%; }
 }
 .archive { --doodle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%231a2550' stroke-width='7'%3E%3Cpath d='M30 42c4-22 34-26 46-10s16 12 14 28-20 24-36 20-28-18-24-38z'/%3E%3Ccircle cx='60' cy='54' r='11'/%3E%3Ccircle cx='162' cy='46' r='25'/%3E%3Cpath d='M151 42v6M172 42v6M149 56q13 11 26 0'/%3E%3Cpath d='M34 182l34-34M76 140a14 18 45 1 0-20-20 14 18 45 1 0 20 20z' transform='translate(0 14)'/%3E%3Cpath d='M165 128l8 20 22 1-17 14 6 21-19-12-18 12 6-21-17-14 21-1z'/%3E%3C/svg%3E"); background: #121c41 var(--doodle); }
