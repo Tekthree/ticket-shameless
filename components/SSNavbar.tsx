@@ -21,7 +21,7 @@ const NAV_LINKS: [string, string][] = [
   ['About',   '/#about'],
 ]
 
-const TICKETS_URL = 'https://www.eventbrite.com/e/the-breakfast-club-new-years-day-2027-tickets-2001420907812'
+const TICKETS_URL = '/events/the-breakfast-club-new-years-day-2027-2027-01-01'
 
 const SOCIALS = [
   { label: 'Instagram',        href: 'https://www.instagram.com/shamelessseattle/' },
@@ -153,18 +153,18 @@ export default function SSNavbar() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
 
             {/* Get Tickets — shown only on desktop via CSS */}
-            <a href={TICKETS_URL} data-analytics-event="ticket_click" data-analytics-target="nav" className="ss-get-tickets" style={{
+            <Link href={TICKETS_URL} className="ss-get-tickets" style={{
               background: C.red, color: '#fff', textDecoration: 'none',
               fontFamily: 'var(--font-barlow), sans-serif',
               fontWeight: 900, fontSize: 14,
-              letterSpacing: '0.15em', textTransform: 'uppercase',
-              padding: '11px 28px',
+              letterSpacing: '0.08em', textTransform: 'uppercase',
+              padding: '11px clamp(14px, 1.95vw, 28px)',
               borderRadius: 'var(--ss-radius-btn)',
               transition: 'background 0.2s, transform 0.12s',
             }}
               onMouseEnter={e => { e.currentTarget.style.background = C.redDeep; e.currentTarget.style.transform = 'translateY(-1px)' }}
               onMouseLeave={e => { e.currentTarget.style.background = C.red; e.currentTarget.style.transform = 'translateY(0)' }}
-            >Get Tickets</a>
+            >Tickets at the door</Link>
 
             {/* Hamburger — shown only on mobile via CSS (no inline display so CSS wins) */}
             <button
@@ -233,7 +233,7 @@ export default function SSNavbar() {
             >{label}</Link>
           ))}
 
-          <a href={TICKETS_URL} data-analytics-event="ticket_click" data-analytics-target="nav_mobile" onClick={() => setMenuOpen(false)} style={{
+          <Link href={TICKETS_URL} onClick={() => setMenuOpen(false)} style={{
             marginTop: 32,
             background: C.red, color: '#fff', textDecoration: 'none',
             fontFamily: 'var(--font-barlow), sans-serif',
@@ -242,7 +242,7 @@ export default function SSNavbar() {
             padding: '18px 52px',
             borderRadius: 'var(--ss-radius-btn)',
             animation: `ssNavFadeIn 0.35s ease ${NAV_LINKS.length * 0.06 + 0.04}s both`,
-          }}>Get Tickets</a>
+          }}>Tickets at the door</Link>
         </div>
 
         {/* Socials at bottom */}

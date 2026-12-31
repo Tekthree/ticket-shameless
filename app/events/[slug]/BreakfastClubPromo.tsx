@@ -163,7 +163,7 @@ const instagramPhotos = [
 const faq = [
   ['Which morning does it start?', 'Doors open at 4 AM on Friday, January 1, 2027, after midnight on New Year’s Eve. We dance until 4 PM that afternoon.'],
   ['Is it 21+?', 'Yes. Bring a valid photo ID.'],
-  ['Where do I get tickets?', 'Use the Get tickets link on this page to buy through Eventbrite.'],
+  ['Where do I get tickets?', 'Online tickets are sold out. Tickets are still available at the door.'],
   ['Where do I find set times?', 'Check the Set times section here for the schedule on each stage.'],
 ]
 
@@ -241,7 +241,7 @@ export default function BreakfastClubPromo({ event, lineup }: { event: Event; li
                 <p><strong>4 AM → 4 PM</strong></p>
                 <p>Friday, January 1, 2027 · 21+</p>
               </div>
-              {event.payment_link && <a className={styles.ticket} href={event.payment_link} data-analytics-event="ticket_click" data-analytics-target="hero">Get tickets <span aria-hidden="true">↗</span></a>}
+              {event.payment_link && <span className={styles.ticket}>Tickets at the door</span>}
               <div className={styles.stickers}><Character name="just_up" /><Character name="still_up" /></div>
             </div>
           </div>
@@ -282,7 +282,7 @@ export default function BreakfastClubPromo({ event, lineup }: { event: Event; li
           <div className={styles.wrap}>
             <p>Doors open in</p>
             <BreakfastCountdown />
-            {event.payment_link && <a className={styles.ticket} href={event.payment_link} data-analytics-event="ticket_click" data-analytics-target="countdown">Get tickets <span aria-hidden="true">↗</span></a>}
+            {event.payment_link && <span className={styles.ticket}>Tickets at the door</span>}
           </div>
         </div>
         <div className={styles.names} id="lineup">
@@ -358,15 +358,15 @@ export default function BreakfastClubPromo({ event, lineup }: { event: Event; li
             <details key={question}><summary>{question}</summary><p>{answer}</p></details>
           ))}
           <p className={styles.recording}>Photography, audio and video recording may take place at the event.</p>
-          {event.payment_link && <a className={styles.ticket} href={event.payment_link} data-analytics-event="ticket_click" data-analytics-target="faq">Get tickets <span aria-hidden="true">↗</span></a>}
+          {event.payment_link && <span className={styles.ticket}>Tickets at the door</span>}
         </div>
       </section>
 
       <NewsletterSection festival />
 
-      {event.payment_link && <a className={styles.dateBar} href={event.payment_link} data-analytics-event="ticket_click" data-analytics-target="mobile_bar">
-        <span><strong>01/01</strong><small>Fri, 4 AM<br />2027</small></span><b>Get tickets</b>
-      </a>}
+      {event.payment_link && <div className={styles.dateBar}>
+        <span><strong>01/01</strong><small>Fri, 4 AM<br />2027</small></span><b>Tickets at door</b>
+      </div>}
     </div>
   )
 }
